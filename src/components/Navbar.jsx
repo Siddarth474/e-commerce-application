@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react'
 import { IoIosSearch } from "react-icons/io";
 import { IoCartOutline } from "react-icons/io5";
+import { FaShoppingBag } from "react-icons/fa";
 import {Link, useNavigate} from 'react-router'
 import { CategoryContext } from '../context/Context';
 
@@ -24,9 +25,10 @@ const Navbar = () => {
   return (
     <nav className='w-full fixed flex justify-center bg-white/70 backdrop-blur-md top-0 '>
          <div className='mx-3 sm:mx-10 w-full flex items-center text-black p-3 justify-between gap-2 sm:gap-4'>
-            <Link to="/" className='cursor-pointer ml-3 font-bold text-lg md:text-xl text-blue-600'>
+            <Link to="/" className='flex items-center gap-1 cursor-pointer ml-3 font-bold text-lg md:text-xl text-blue-600'>
+            <FaShoppingBag className='inline-block mr-1 w-5 h-5 shrink-0' />
                 Shopping Web
-        </Link>
+            </Link>
         <div className='hidden md:flex items-center gap-3 py-2 px-3 bg-blue-100 max-w-[600px]  w-full rounded-md '>
             <IoIosSearch className='w-7 h-7 text-gray-500' />
             <input type='text' value={searchTerm} 
