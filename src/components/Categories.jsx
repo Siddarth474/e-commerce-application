@@ -1,20 +1,22 @@
 import React from 'react'
-import { category_Data } from '../assets/Image'
-import {useNavigate} from 'react-router'
+import {Link, useLocation, useNavigate} from 'react-router'
+import { shoppingCategories } from '../utils/categoryIcons';
 
 const Categories = () => {
-  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
-    <div className='sm:my-2 flex items-center justify-evenly gap-6 p-6 overflow-auto bg-white'>
+    <div className='md:my-2 flex items-center justify-evenly gap-6 p-4 overflow-auto bg-white'>
         { 
-            category_Data.map((i,index) => {
-                return <div key={index} onClick={() => navigate(`/category/${index + 1}`)} 
-                className='min-w-18 flex flex-col shrink-0 items-center justify-center cursor-pointer'>
-                            <img src={i.image} className='w-14 h-14 sm:w-16 sm:h-16 object-contain' alt={i.name} />
-                            <h1 className='text-[14px] sm:font-semibold sm:text-[16px]'>{i.name}</h1>
-                    </div>
-            })
+            shoppingCategories.map((i,index) => (
+                 <Link key={index} to={`/category/${i.name.toLowerCase()}`}
+                className={`min-w-18 flex flex-col shrink-0 items-center justify-center cursor-pointer
+                hover:bg-gray-100 rounded-xl px-4 py-2 
+                ${location.pathname === `/category/${i.name.toLowerCase()}` ? 'bg-blue-100' : ''}`}>
+                    {i.icon}
+                    <h1 className='text-[14px] sm:font-semibold capitalize sm:text-[16px]'>{i.name}</h1>
+                </Link>
+            ))
         }
     </div>
   )

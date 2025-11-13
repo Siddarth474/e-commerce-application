@@ -11,17 +11,18 @@ import { useParams } from 'react-router';
 
 const SelectedCategory = () => {
 
-    const componentMap = {
-        '1' : Smartphones,
-        '2' : Laptops,
-        '3' : MenShirts,
-        '4' : Furniture,
-        '5' : Grocery,
-        '6' : HomeDecoration
-    };
+  const componentMap = {
+      'all' : DisplayHome,
+      'smartphones' : Smartphones,
+      'laptops' : Laptops,
+      'fashion' : MenShirts,
+      'furniture' : Furniture,
+      'groceries' : Grocery,
+      'home' : HomeDecoration
+  };
 
-    const {id} = useParams();
-    const Component = componentMap[id] || DisplayHome; 
+  const {id} = useParams();
+  const Component = componentMap[id] || DisplayHome; 
 
   return <Component />;
 }

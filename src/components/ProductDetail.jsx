@@ -1,7 +1,6 @@
 import React, {useContext,useState} from 'react'
 import {useLocation, useNavigate} from 'react-router'
 import { CategoryContext } from '../context/Context';
-import { FaHeart } from "react-icons/fa";
 import {handleSuccess } from '../utils/notification';
 
 const ProductDetail = () => {
@@ -27,33 +26,12 @@ const ProductDetail = () => {
     if(added) handleSuccess('Added to the cart');
   }
   
-  const handleWishlist = () => {
-    let added = false;
-
-    setWishlist(prev => {
-      const listed = prev.find(p => p.id === product.id);
-      if (listed) {
-        added = false;
-        return prev.filter(p => p.id !== product.id);
-      }
-      added = true;
-      return [...prev , product]; 
-    });
-
-    if(added) handleSuccess('Added to the wishlist');
-    else handleSuccess('Removed from the wishlist');
-  }
-
-  const isWishlisted = wishlist.some(item => item.id === product.id);
-
   return (
-    <div className='max-w-[1350px] bg-white p-4 my-2 mx-auto grid grid-flow-row md:grid-flow-col gap-5'>
+    <div className='max-w-[1350px] bg-white p-4 rounded-xl my-2 mx-auto grid grid-flow-row md:grid-flow-col gap-5'>
       <section>
-        <div className='flex md:border border-gray-300 relative'>
+        <div className='flex md:border rounded-xl border-gray-300'>
           <img src={product.thumbnail} className='w-[300px] mx-auto md:w-[400px]' alt={product.title} />
-          <FaHeart onClick={() => handleWishlist()}
-          className={`${isWishlisted ? 'text-red-500' : 'text-gray-500'}
-           absolute w-9 h-9 right-0 sm:top-3 sm:right-3 cursor-pointer border-2 p-2 rounded-full`}/>
+          
         </div>
         <div className='hidden w-full md:flex gap-2 text-white mt-3'>
           <button onClick={() => handleCart()}  className='text-xl p-3 bg-amber-400 w-[50%] rounded 
@@ -90,7 +68,7 @@ const ProductDetail = () => {
           <p>{product.returnPolicy} by <span className='text-blue-600 font-semibold'> Flipkart</span></p>
         </div>
 
-        <div className='my-7 border border-gray-300 '>
+        <div className='my-7 border border-gray-300 rounded-xl'>
           <h2 className='text-[22px] font-semibold m-3'>Ratings & Reviews</h2>
           {product.reviews.map((rev, i) => {
             return <div key={i} className='border-t border-gray-300 p-3'>

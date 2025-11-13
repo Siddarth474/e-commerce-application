@@ -6,7 +6,6 @@ import DisplayHome from './components/DisplayHome'
 import SelectedCategory from './components/SelectedCategory';
 import ProductDetail from './components/ProductDetail';
 import Cart from './components/Cart';
-import WishlistPage from './components/WishlistPage';
 import { Toaster } from 'react-hot-toast'
 
 function App() {
@@ -15,13 +14,12 @@ function App() {
     <div className='w-full h-screen bg-gray-300 overflow-auto'>
       <Navbar />
       <SearchBox />
-      <div>
+      <div className=' md:mt-20'>
         <Routes>
           <Route path='/' element={<DisplayHome />} />
           <Route path='/category/:id' element={<SelectedCategory />} /> 
           <Route path='/product/:name' element={<ProductDetail />} />
           <Route path='/cart' element={<Cart />} />
-          <Route path='/wishlist' element={<WishlistPage />} />
         </Routes>
       </div>
       <Toaster position="top-right" reverseOrder={false} />

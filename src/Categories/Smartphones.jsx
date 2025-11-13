@@ -3,6 +3,8 @@ import { CategoryContext } from '../context/Context';
 import Card from '../components/Card';
 import FilterNavBar from '../components/FilterNavBar';
 import {useNavigate} from 'react-router'
+import SelectedCategory from '../components/SelectedCategory';
+import Categories from '../components/Categories';
 
 const Smartphones = () => {
     const {smartphones,sortedList} = useContext(CategoryContext);
@@ -10,7 +12,8 @@ const Smartphones = () => {
 
   return (
     <div className='my-3 sm:m-4 flex flex-col'>
-        <section className='w-full text-black'>
+        <Categories />
+        <section className='w-full text-black mt-1'>
             <FilterNavBar title={'Smartphones'} list={smartphones} />
             <div className='bg-white  flex flex-col gap-5 overflow-auto'>
                 {sortedList.map((product) => {

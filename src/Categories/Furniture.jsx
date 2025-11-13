@@ -3,14 +3,16 @@ import FilterNavBar from '../components/FilterNavBar';
 import Card from '../components/Card';
 import {useNavigate} from 'react-router'
 import { CategoryContext } from '../context/Context';
+import Categories from '../components/Categories';
 
 const Furniture = () => {
     const {sortedList, furniture} = useContext(CategoryContext);
     const navigate = useNavigate();
 
   return (
-    <div className='my-3 sm:m-4 flex'>
-        <section className='w-full text-black'>
+    <div className='my-3 sm:m-4 flex flex-col'>
+        <Categories />
+        <section className='w-full text-black mt-1'>
             <FilterNavBar title={'Furniture'} list={furniture} />
             <div className='bg-white  flex flex-col gap-5 overflow-auto'>
                 {sortedList.map((product) => {   
