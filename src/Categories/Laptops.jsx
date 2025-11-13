@@ -13,7 +13,7 @@ const Laptops = () => {
         <div className='my-3 sm:m-4 flex flex-col'>
             <Categories />
         <section className='w-full text-black mt-1'>
-            <FilterNavBar title={'Electronics'} list={laptops} />
+            <FilterNavBar title={'Laptops'} list={laptops} />
             <div className='bg-white  flex flex-col gap-5 overflow-auto'>
                 {sortedList.map((product) => {
                     const urlSafe = product.title.toLowerCase().replace(/\s+/g, '-');

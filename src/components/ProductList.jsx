@@ -77,7 +77,7 @@ const ProductList = () => {
         </section>
 
         <section className='mb-7 bg-white p-5'>
-            <h2 className="text-2xl font-bold mb-3">Grocery</h2>
+            <h2 className="text-2xl font-bold mb-3">Groceries</h2>
             <div className='flex items-center justify-evenly gap-4 overflow-auto cursor-pointer'>
                 {grocery.map(product => {
                     const urlSafe = product.title.toLowerCase().replace(/\s+/g, '-');
@@ -94,7 +94,7 @@ const ProductList = () => {
         </section>
 
         <section className='mb-7 bg-white p-5'>
-            <h2 className="text-2xl font-bold mb-3">Furniture</h2>
+            <h2 className="text-2xl font-bold mb-3">Furnitures</h2>
             <div className='flex items-center justify-evenly gap-4 overflow-auto cursor-pointer'>
                 {furniture.map(product => {
                     const urlSafe = product.title.toLowerCase().replace(/\s+/g, '-');
