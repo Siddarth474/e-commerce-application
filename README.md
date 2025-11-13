@@ -1,6 +1,6 @@
-# 🛒 Flipkart Clone - React.js
+# 🛒 E-commerce Application - React.js
 
-A fully responsive **Flipkart Clone** built using **React.js**, mimicking core e-commerce features like product browsing, cart management, wishlist, and responsive design.
+A fully responsive e-commerce app built using **React.js**, having core e-commerce features like product browsing, cart management, and responsive design.
 
 > ⚡ Built with performance, modularity, and user experience in mind!
 
@@ -10,7 +10,6 @@ A fully responsive **Flipkart Clone** built using **React.js**, mimicking core e
 
 - ✅ Product Listing by Categories (Smartphones, Men's Fashion, Home Decoration)
 - 🛒 Add to Cart functionality
-- ❤️ Add/Remove from Wishlist
 - 💾 Cart Persistence with LocalStorage (Products stay even after page refresh)
 - 📦 Product Detail Pages with Dynamic Routing
 - 🔍 Sort by Price & Ratings (High-Low, Low-High)
@@ -33,8 +32,6 @@ A fully responsive **Flipkart Clone** built using **React.js**, mimicking core e
 
 🙌 Acknowledgements
 -- DummyJSON for free product APIs
--- Flipkart for the UI inspiration
--- OpenAI for constant coding support 😄
 
 🧑‍💻 Author
 Siddharth
